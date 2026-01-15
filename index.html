@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Soccol Motors - Planejamento Mensal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0f0f0f; color: #ffffff; }
+        .orange-gradient { background: linear-gradient(135deg, #ff6b00 0%, #e65100 100%); }
+        .card-dark { background-color: #1a1a1a; border: 1px solid #333; }
+        .status-badge-done { background-color: #1b4332; color: #4ade80; }
+        .status-badge-pending { background-color: #451a03; color: #fb923c; }
+        .status-badge-critical { background-color: #450a0a; color: #f87171; }
+        .btn-link { background-color: #ff6b00; color: white; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: bold; transition: all 0.2s; }
+        .btn-link:hover { background-color: #e65100; transform: scale(1.05); }
+        .lesson-link { color: #fb923c; text-decoration: underline; transition: color 0.2s; }
+        .lesson-link:hover { color: #ff6b00; }
+        .strategy-link { font-size: 10px; font-weight: 700; color: #e65100; text-transform: uppercase; border-bottom: 1px solid #e65100; margin-top: 4px; display: inline-block; }
+        .strategy-link:hover { color: #ff6b00; border-color: #ff6b00; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 orange-gradient rounded-lg flex items-center justify-center font-bold text-2xl text-white">S</div>
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight uppercase">Soccol Motors</h1>
+                <p class="text-gray-400 text-sm italic">Análise de Rotinas (PPL)</p>
+            </div>
+        </div>
+        <div class="flex flex-wrap gap-2 justify-center">
+            <a href="https://g30educacaoautomotiva.curseduca.pro/m/lessons/g30-class-programa-g30" target="_blank" class="btn-link">G30 CLASS</a>
+            <a href="https://g30educacaoautomotiva.curseduca.pro/m/lessons/fabrica-de-pre-vendas-programa-g30" target="_blank" class="btn-link bg-zinc-800 border border-orange-500/50">FÁBRICA DE PRÉ-VENDAS</a>
+            <a href="https://g30educacaoautomotiva.curseduca.pro/m/lessons/vendedor-turbo-programa-g30" target="_blank" class="btn-link border border-orange-500 bg-transparent text-orange-500">VENDEDOR TURBO</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto space-y-8">
+        
+        <!-- Summary Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="card-dark p-4 rounded-xl border-l-4 border-orange-500">
+                <p class="text-gray-400 text-xs uppercase tracking-widest">Vendas Dezembro</p>
+                <h3 class="text-2xl font-bold">15 Carros</h3>
+                <p class="text-green-500 text-[10px] font-semibold mt-1">↑ Superou Novembro</p>
+            </div>
+            <div class="card-dark p-4 rounded-xl border-l-4 border-green-500">
+                <p class="text-gray-400 text-xs uppercase tracking-widest">Performance Comercial</p>
+                <h3 class="text-2xl font-bold text-green-500">Nota 9.6</h3>
+                <p class="text-gray-500 text-[10px] mt-1">Pré-vendas eficiente</p>
+            </div>
+            <div class="card-dark p-4 rounded-xl border-l-4 border-blue-500">
+                <p class="text-gray-400 text-xs uppercase tracking-widest">Performance Operacional</p>
+                <h3 class="text-2xl font-bold text-blue-500">Nota 10.0</h3>
+                <p class="text-gray-500 text-[10px] mt-1">Preparação e Mecânica</p>
+            </div>
+            <div class="card-dark p-4 rounded-xl border-l-4 border-red-500">
+                <p class="text-gray-400 text-xs uppercase tracking-widest">Gap de Marketing</p>
+                <h3 class="text-2xl font-bold text-red-500">Nota 5.1</h3>
+                <p class="text-gray-500 text-[10px] mt-1">Foco: Planejamento Pago</p>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Status Table -->
+            <div class="card-dark rounded-xl overflow-hidden text-white">
+                <div class="p-6 border-b border-gray-800">
+                    <h4 class="text-lg font-bold text-orange-500 uppercase tracking-tighter">Resultados PPL por Pilar</h4>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-black/50 text-gray-400">
+                            <tr>
+                                <th class="p-4 font-semibold">Pilar</th>
+                                <th class="p-4 font-semibold">Nota</th>
+                                <th class="p-4 font-semibold">Observação Estratégica</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800">
+                            <tr>
+                                <td class="p-4 font-medium uppercase text-xs">Marketing</td>
+                                <td class="p-4"><span class="px-2 py-1 rounded text-[10px] status-badge-pending">5.1</span></td>
+                                <td class="p-4 text-gray-400 text-xs">Marketplace Facebook (10), mas Planejamento Pago (5) precisa de ajuste.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium uppercase text-xs">Comercial</td>
+                                <td class="p-4"><span class="px-2 py-1 rounded text-[10px] status-badge-done">9.6</span></td>
+                                <td class="p-4 text-gray-400 text-xs">Excelente rotina de pré-vendas e resgate de leads.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium uppercase text-xs">Operacional</td>
+                                <td class="p-4"><span class="px-2 py-1 rounded text-[10px] status-badge-done">10.0</span></td>
+                                <td class="p-4 text-gray-400 text-xs">Preparação impecável. Foco em manter o ritmo sem faltas.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium uppercase text-xs">Administrativo</td>
+                                <td class="p-4"><span class="px-2 py-1 rounded text-[10px] status-badge-pending">8.3</span></td>
+                                <td class="p-4 text-gray-400 text-xs">Necessário melhorar análise detalhada de margem e custos (Nota 5).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Action Plan / Combinados -->
+            <div class="card-dark p-6 rounded-xl flex flex-col">
+                <h4 class="text-lg font-bold mb-6 flex items-center gap-2 text-orange-500 uppercase tracking-tighter">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Próximas Etapas e Agendamentos
+                </h4>
+                <div class="space-y-4 flex-grow">
+                    <div class="flex gap-4 items-start border-l-2 border-green-500 pl-4">
+                        <div>
+                            <p class="font-semibold text-sm flex items-center gap-2 text-white">
+                                Reunião Especialista Marketing
+                                <span class="text-[10px] bg-green-900/50 text-green-400 px-2 py-0.5 rounded border border-green-500/30">CONFIRMADO</span>
+                            </p>
+                            <p class="text-orange-500 text-xs mt-1 font-bold italic">Data: Dia 20 às 14:00h</p>
+                            <p class="text-gray-400 text-xs mt-1">Análise de criativos e visão estratégica de tráfego.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start border-l-2 border-orange-500/30 pl-4">
+                        <div>
+                            <p class="font-semibold text-sm text-white">Envio de Calculadora de Margem</p>
+                            <p class="text-gray-400 text-xs mt-1">Material de checagem para administrativa e financeira.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start border-l-2 border-orange-500/30 pl-4">
+                        <div>
+                            <p class="font-semibold text-sm text-white italic underline">Pit Stop Virtual</p>
+                            <p class="text-orange-500 text-xs mt-1 font-bold">Data: 27 e 28 de Janeiro</p>
+                            <p class="text-gray-400 text-xs">Treinamento intensivo fora do horário comercial.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strategy for Sales Peak -->
+        <section class="orange-gradient p-8 rounded-2xl text-white shadow-xl">
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="flex-1">
+                    <h2 class="text-3xl font-bold mb-2 uppercase tracking-tighter">Estratégias de Aceleração Soccol</h2>
+                    <p class="mb-6 opacity-90 leading-relaxed italic text-sm">"Alinhando o marketing à excelência operacional para escalar vendas."</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-black">
+                        <div class="bg-white/95 p-5 rounded-lg border border-white/20 hover:scale-105 transition-all">
+                            <h5 class="font-bold mb-1 uppercase tracking-tighter">Marketplace Facebook (Nota 10)</h5>
+                            <p class="text-xs opacity-80">Manter 3 contas ativas (Pai, Tio, Bruno) para garantir domínio orgânico.</p>
+                        </div>
+                        <div class="bg-white/95 p-5 rounded-lg border border-white/20 hover:scale-105 transition-all">
+                            <h5 class="font-bold mb-1 uppercase tracking-tighter">Prova Social Qualificada</h5>
+                            <p class="text-xs opacity-80">Transição de fotos para vídeos com clientes. Testar taxa de conversão Instagram.</p>
+                        </div>
+                        <div class="bg-white/95 p-5 rounded-lg border border-white/20 hover:scale-105 transition-all">
+                            <h5 class="font-bold mb-1 uppercase tracking-tighter">Programa de Indicação</h5>
+                            <p class="text-xs opacity-80">Trocar R$ 200 por prêmios físicos (Tanque cheio/Kits) para evitar experiências ruins.</p>
+                        </div>
+                        <div class="bg-white/95 p-5 rounded-lg border border-white/20 hover:scale-105 transition-all">
+                            <h5 class="font-bold mb-1 uppercase tracking-tighter">Gestão de Margem</h5>
+                            <p class="text-xs opacity-80 font-bold">Implementação de planilha para análise de custos reais (Nota 5).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden lg:flex flex-col items-center justify-center w-64 text-center border-l border-white/20 pl-8">
+                    <div class="text-7xl mb-4">🏆</div>
+                    <p class="text-xl font-bold uppercase tracking-widest text-white">PPL 2026</p>
+                    <p class="text-xs mt-2 opacity-70">Excelência Soccol Motors</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="max-w-7xl mx-auto mt-12 mb-8 text-center text-gray-500 text-xs border-t border-gray-800 pt-8">
+        <p>&copy; 2026 Soccol Motors | Estratégia G30 Class</p>
+    </footer>
+
+</body>
+</html>
